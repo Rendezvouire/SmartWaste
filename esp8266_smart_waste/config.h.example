@@ -1,0 +1,57 @@
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// =============================================================================
+// KONFIGURASI JARINGAN WI-FI & MQTT BROKER
+// =============================================================================
+
+// Nama Wi-Fi (SSID) dan Kata Sandi
+// Sesuaikan dengan Access Point / Router atau Hotspot yang sama dengan Raspberry Pi
+const char* WIFI_SSID = "SMART_WASTE_AP";
+const char* WIFI_PASS = "bambang12345";
+
+// Alamat IP Raspberry Pi (Edge Server tempat Mosquitto broker berjalan)
+// Contoh: "192.168.1.50" atau "raspberrypi.local"
+const char* MQTT_BROKER = "192.168.1.50";
+const int   MQTT_PORT   = 1883;
+const char* MQTT_USER   = ""; // Kosongkan jika tanpa autentikasi
+const char* MQTT_PASS   = "";
+
+// Identitas Tempat Sampah
+const char* DEVICE_ID   = "BIN-01";
+
+// Topik MQTT
+const char* TOPIC_STATUS  = "smartbin/status";
+const char* TOPIC_CONTROL = "smartbin/control/BIN-01"; // Topik khusus kontrol unit ini
+const char* TOPIC_GLOBAL_CTRL = "smartbin/control";    // Topik kontrol broadcast
+
+// =============================================================================
+// PINOUT NODEMCU v3 ESP8266
+// =============================================================================
+// Catatan: Gunakan GPIO yang aman untuk boot (bebas dari strapping pins)
+#define PIN_TRIG        5  // NodeMCU Pin D1 (GPIO 5) -> HC-SR04 Trig
+#define PIN_ECHO        4  // NodeMCU Pin D2 (GPIO 4) -> HC-SR04 Echo
+#define PIN_SERVO      14  // NodeMCU Pin D5 (GPIO 14) -> Kabel Oranye Servo MG90S
+#define PIN_LED_RED    12  // NodeMCU Pin D6 (GPIO 12) -> Resistor 220 Ohm -> Anoda LED 10mm
+
+// =============================================================================
+// PARAMETER GEOMETRI TONG SAMPAH & LOGIKA
+// =============================================================================
+// Jarak sensor ke dasar wadah saat kosong (dalam cm)
+const float BIN_DEPTH_EMPTY_CM = 50.0;
+
+// Jarak minimum pantulan saat sampah sudah mencapai bibir wadah (100% penuh)
+const float BIN_DEPTH_FULL_CM  = 5.0;
+
+// Ambang batas persentase untuk auto-lock dan LED merah
+const int   THRESHOLD_FULL_PERCENT   = 90; // Kunci otomatis saat >= 90%
+const int   THRESHOLD_UNLOCK_PERCENT = 75; // Buka otomatis jika dikosongkan hingga < 75%
+
+// Sudut Gerendel Motor Servo MG90S
+const int   SERVO_ANGLE_UNLOCKED = 0;   // Gerendel ditarik ke dalam (Pintu bebas dibuka)
+const int   SERVO_ANGLE_LOCKED   = 90;  // Gerendel didorong masuk ke lubang J-Hook (Terkunci)
+
+// Interval Pembacaan Sensor dan Pengiriman Data (milidetik)
+const unsigned long TELEMETRY_INTERVAL_MS = 3000; // Kirim status tiap 3 detik
+
+#endif // CONFIG_H
